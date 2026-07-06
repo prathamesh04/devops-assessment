@@ -1,0 +1,9 @@
+# Ignore massive platform-specific compiled plugins
+.terraform/
+.terraform.*
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Ignore database data caches or backups if desired
+local-db/backups/backup_*.sql

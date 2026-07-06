@@ -1,0 +1,38 @@
+name: "Terraform PR Automation"
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  terraform-verify:
+    name: "Lint, Validate & Plan"
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dir: [infra/envs/dev, infra/envs/prod]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_version: 1.5.7
+
+      - name: Check Format
+        run: terraform fmt -check
+        working-directory: ${{ matrix.dir }}
+
+      - name: Initialize Env
+        run: terraform init
+        working-directory: ${{ matrix.dir }}
+
+      - name: Validate Configurations
+        run: terraform validate
+        working-directory: ${{ matrix.dir }}
+
+      - name: Execution Plan
+        run: terraform plan -refresh=false -no-color
+        working-directory: ${{ matrix.dir }}
